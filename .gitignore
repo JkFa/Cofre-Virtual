@@ -1,0 +1,12 @@
+# Build do Rust/Tauri
+/src-tauri/target/
+target/
+
+# Cofres e chaves — NUNCA versionar
+*.vault
+*.vault.*.bak
+*.key
+
+# Sistema
+.DS_Store
+*.swp

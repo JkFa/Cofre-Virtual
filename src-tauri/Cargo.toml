@@ -1,0 +1,35 @@
+[package]
+name = "cofre-virtual"
+version = "0.1.0"
+description = "Cofre virtual criptografado de arquivos"
+edition = "2021"
+rust-version = "1.77"
+
+[lib]
+name = "cofre_virtual_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Criptografia
+argon2 = "0.5"
+chacha20poly1305 = "0.10"
+hkdf = "0.12"
+sha2 = "0.10"
+rand = "0.8"
+zeroize = { version = "1", features = ["zeroize_derive"] }
+base64 = "0.22"
+
+[profile.release]
+# Endurece um pouco o binário de release.
+panic = "abort"
+strip = true
+lto = true
+codegen-units = 1

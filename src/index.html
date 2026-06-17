@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cofre Virtual</title>
+    <link rel="stylesheet" href="assets/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Barra superior: estado do cofre + tempo até travar -->
+      <header id="topbar" class="hidden">
+        <span class="brand">COFRE<span class="dot">·</span>VIRTUAL</span>
+        <div class="status">
+          <span id="idle-indicator" class="idle">—</span>
+          <button id="lock-now" class="ghost">Travar agora</button>
+        </div>
+      </header>
+
+      <!-- TELA: inicial -->
+      <section id="screen-home" class="screen">
+        <div class="lock-emblem" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="72" height="72">
+            <rect x="14" y="28" width="36" height="28" rx="4" class="lock-body" />
+            <path d="M22 28v-6a10 10 0 0 1 20 0v6" class="lock-shackle" />
+            <circle cx="32" cy="40" r="4" class="lock-hole" />
+            <rect x="31" y="42" width="2" height="8" class="lock-hole" />
+          </svg>
+        </div>
+        <h1>Seus arquivos, selados.</h1>
+        <p class="lede">
+          Um cofre é um único arquivo criptografado. Sem a senha — e o keyfile,
+          se houver — ninguém lê o que está dentro.
+        </p>
+        <div class="actions">
+          <button id="go-create" class="primary">Criar novo cofre</button>
+          <button id="go-open" class="secondary">Abrir cofre existente</button>
+        </div>
+      </section>
+
+      <!-- TELA: criar -->
+      <section id="screen-create" class="screen hidden">
+        <button class="back" data-back>← Voltar</button>
+        <h2>Criar cofre</h2>
+        <label>Onde salvar
+          <div class="row">
+            <input id="create-path" type="text" placeholder="nenhum local escolhido" readonly />
+            <button id="create-browse" class="ghost">Escolher…</button>
+          </div>
+        </label>
+        <label>Senha
+          <input id="create-pw" type="password" autocomplete="new-password" />
+        </label>
+        <div id="pw-strength" class="strength"><span></span></div>
+        <label>Confirmar senha
+          <input id="create-pw2" type="password" autocomplete="new-password" />
+        </label>
+
+        <div class="keyfile-block">
+          <label class="checkbox">
+            <input id="create-use-kf" type="checkbox" />
+            Exigir também um keyfile (segundo fator)
+          </label>
+          <div id="create-kf-row" class="row hidden">
+            <input id="create-kf-path" type="text" placeholder="nenhum keyfile" readonly />
+            <button id="create-kf-browse" class="ghost">Escolher…</button>
+            <button id="create-kf-gen" class="ghost">Gerar novo</button>
+          </div>
+          <p class="hint">
+            O keyfile é um arquivo que você guarda separado da senha. Sem ele, a
+            senha sozinha não abre o cofre. Guarde-o em local seguro: perdê-lo
+            significa perder o acesso.
+          </p>
+        </div>
+
+        <button id="create-submit" class="primary">Criar cofre</button>
+        <p id="create-msg" class="msg"></p>
+      </section>
+
+      <!-- TELA: abrir -->
+      <section id="screen-open" class="screen hidden">
+        <button class="back" data-back>← Voltar</button>
+        <h2>Abrir cofre</h2>
+        <label>Arquivo do cofre
+          <div class="row">
+            <input id="open-path" type="text" placeholder="nenhum arquivo escolhido" readonly />
+            <button id="open-browse" class="ghost">Escolher…</button>
+          </div>
+        </label>
+        <label>Senha
+          <input id="open-pw" type="password" autocomplete="current-password" />
+        </label>
+        <div id="open-kf-row" class="hidden">
+          <label>Keyfile (este cofre exige)
+            <div class="row">
+              <input id="open-kf-path" type="text" placeholder="nenhum keyfile" readonly />
+              <button id="open-kf-browse" class="ghost">Escolher…</button>
+            </div>
+          </label>
+        </div>
+        <label>Travar após inatividade
+          <select id="open-idle">
+            <option value="60">1 minuto</option>
+            <option value="300" selected>5 minutos</option>
+            <option value="900">15 minutos</option>
+          </select>
+        </label>
+        <button id="open-submit" class="primary">Destravar</button>
+        <p id="open-msg" class="msg"></p>
+      </section>
+
+      <!-- TELA: cofre aberto -->
+      <section id="screen-vault" class="screen hidden">
+        <div class="vault-head">
+          <h2>Cofre aberto</h2>
+          <div class="vault-tools">
+            <button id="add-file" class="primary small">Adicionar arquivo</button>
+            <button id="export-backup" class="ghost small">Exportar backup</button>
+            <button id="change-creds" class="ghost small">Senha / keyfile</button>
+          </div>
+        </div>
+
+        <div id="dropzone" class="dropzone">
+          Arraste arquivos aqui ou use “Adicionar arquivo”.
+        </div>
+
+        <ul id="file-list" class="file-list"></ul>
+        <p id="vault-msg" class="msg"></p>
+      </section>
+    </div>
+
+    <!-- Tauri v2 expõe os comandos via window.__TAURI__ -->
+    <script src="assets/app.js" type="module"></script>
+  </body>
+</html>
